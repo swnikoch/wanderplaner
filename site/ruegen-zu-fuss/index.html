@@ -12,6 +12,16 @@
 <aside>
 <section class="panel" aria-labelledby="progress-heading"><h2 id="progress-heading">Fortschritt</h2><div id="progress"></div></section>
 <section class="panel" id="checkliste" aria-labelledby="check-heading"><h2 id="check-heading">Checkliste</h2><div id="checks"></div><form id="check-form"><input name="item" aria-label="Neuer Checklistenpunkt" placeholder="Neuer Punkt" required maxlength="120"><button aria-label="Checklistenpunkt hinzufügen">＋</button></form></section>
+<section class="panel" aria-labelledby="backup-heading">
+<h2 id="backup-heading">Plan sichern und teilen</h2>
+<p>Die JSON-Datei enthält alle Touren mit Etappen, Notizen, Fortschritt und Checklisten.</p>
+<div class="backup-actions">
+<button type="button" id="export-plan">JSON exportieren</button>
+<button type="button" id="import-plan">JSON importieren</button>
+<input type="file" id="plan-file" accept=".json,application/json" hidden>
+</div>
+<p class="backup-feedback" id="backup-feedback" role="status"></p>
+</section>
 <section class="panel experience"><h2>Wandererfahrung</h2><ul><li>Harzer Hexenstieg <span>6 Tage</span></li><li>Malerweg <span>7 Tage</span></li><li>Hermannsweg <span>7 Tage</span></li></ul></section>
 </aside>
 </div>

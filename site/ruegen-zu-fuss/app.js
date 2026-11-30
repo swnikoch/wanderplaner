@@ -135,3 +135,94 @@ el('check-form').addEventListener('submit',event => {
   save('Checklistenpunkt hinzugefügt.');
 });
 render();
+
+const backupFormat = 'ruegen-wanderplan';
+const backupVersion = 1;
+const planFile = el('plan-file');
+const backupFeedback = el('backup-feedback');
+const stageStatuses = new Set(['Geplant', 'Unterwegs', 'Abgeschlossen']);
+
+function validRows(rows, validFields) {
+  if (!Array.isArray(rows)) return false;
+  const ids = new Set();
+  return rows.every(row => {
+    if (!row || typeof row.id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(row.id) || ids.has(row.id)) return false;
+    ids.add(row.id);
+    return validFields(row);
+  });
+}
+
+function validStage(stage) {
+  return ['start', 'end'].every(key => typeof stage[key] === 'string' && stage[key].trim())
+    && ['pause', 'stay', 'notes'].every(key => typeof stage[key] === 'string')
+    && Number.isFinite(stage.km) && stage.km > 0 && stage.km <= 999
+    && Number.isInteger(stage.minutes) && stage.minutes >= 1 && stage.minutes <= 9999
+    && stageStatuses.has(stage.status);
+}
+
+function readBackup(text) {
+  const backup = JSON.parse(text);
+  if (backup?.format !== backupFormat || backup.version !== backupVersion) {
+    throw new Error('Das Dateiformat oder die Version wird nicht unterstützt.');
+  }
+  const plan = backup.plan;
+  if (!plan || Object.keys(plan).length !== Object.keys(tours).length) {
+    throw new Error('In der Sicherung fehlen Touren oder sie enthält unbekannte Touren.');
+  }
+  for (const [key, {label}] of Object.entries(tours)) {
+    const tour = plan[key];
+    if (!validRows(tour?.stages, validStage)
+      || !validRows(tour?.checks, item => typeof item.label === 'string' && item.label.trim() && typeof item.done === 'boolean')) {
+      throw new Error(`Ungültige Etappen oder Checklisten für ${label}.`);
+    }
+  }
+  return plan;
+}
+
+el('export-plan').onclick = () => {
+  const contents = JSON.stringify({format: backupFormat, version: backupVersion, plan: data}, null, 2);
+  const url = URL.createObjectURL(new Blob([contents], {type: 'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `ruegen-wanderplan-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  backupFeedback.textContent = 'JSON-Download gestartet.';
+};
+
+el('import-plan').onclick = () => planFile.click();
+planFile.addEventListener('change', async () => {
+  const [file] = planFile.files;
+  planFile.value = '';
+  if (!file) return;
+
+  let plan;
+  try {
+    plan = readBackup(await file.text());
+  } catch (error) {
+    backupFeedback.textContent = error instanceof SyntaxError
+      ? 'Die Datei enthält kein gültiges JSON.'
+      : `Import fehlgeschlagen: ${error.message}`;
+    return;
+  }
+
+  const summary = Object.entries(tours).map(([key, {label}]) => {
+    const {stages, checks} = plan[key];
+    return `${label}: ${stages.length} Etappen, ${checks.length} Checklistenpunkte`;
+  }).join('\n');
+  if (!confirm(`${summary}\n\nDen aktuellen Plan für alle Touren durch diese Sicherung ersetzen?`)) {
+    backupFeedback.textContent = 'Import abgebrochen.';
+    return;
+  }
+
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(plan));
+  } catch {
+    backupFeedback.textContent = 'Der Browser konnte die Sicherung nicht speichern.';
+    return;
+  }
+  data = plan;
+  el('feedback').textContent = '';
+  render();
+  backupFeedback.textContent = 'Plan importiert und in diesem Browser gespeichert.';
+});
