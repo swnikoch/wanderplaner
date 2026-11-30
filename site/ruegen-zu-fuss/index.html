@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#163e36"><title>Rügen zu Fuß · Wanderplaner</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header><div class="shell mast"><a class="brand" href="../" aria-label="Wanderplaner, Tourenübersicht"><span class="logo" aria-hidden="true">←</span> Alle Touren</a><a href="#checkliste">☷ &nbsp; Checkliste</a></div></header>
+<main class="shell">
+<section class="hero"><div><p class="eyebrow">Nicos Wanderprojekt</p><h1>Einmal rund<br>um Rügen.</h1><p>Von Gingst aus zu Fuß um die Heimatinsel.</p></div></section>
+<nav id="tours" aria-label="Tour auswählen"></nav>
+<section id="stats" class="stats" aria-label="Tour im Überblick"></section>
+<div class="columns">
+<section aria-labelledby="stage-title"><div class="section-head"><div><h2 id="stage-title">Tagesetappen</h2><p id="route-note"></p></div><button id="add-stage" class="primary">＋ Etappe</button></div><div id="stages"></div></section>
+<aside>
+<section class="panel" aria-labelledby="progress-heading"><h2 id="progress-heading">Fortschritt</h2><div id="progress"></div></section>
+<section class="panel" id="checkliste" aria-labelledby="check-heading"><h2 id="check-heading">Checkliste</h2><div id="checks"></div><form id="check-form"><input name="item" aria-label="Neuer Checklistenpunkt" placeholder="Neuer Punkt" required maxlength="120"><button aria-label="Checklistenpunkt hinzufügen">＋</button></form></section>
+<section class="panel experience"><h2>Wandererfahrung</h2><ul><li>Harzer Hexenstieg <span>6 Tage</span></li><li>Malerweg <span>7 Tage</span></li><li>Hermannsweg <span>7 Tage</span></li></ul></section>
+</aside>
+</div>
+<footer>Dein Plan wird in diesem Browser gespeichert. <span id="feedback" role="status"></span></footer>
+</main>
+<dialog id="editor" aria-labelledby="edit-title">
+<form id="stage-form"><div class="section-head"><h2 id="edit-title">Etappe bearbeiten</h2><button type="button" id="close" aria-label="Schließen">×</button></div>
+<div class="fields">
+<label>Startort<input name="start" required maxlength="80"></label><label>Zielort<input name="end" required maxlength="80"></label>
+<label>Distanz (km)<input name="km" type="number" min="0.1" max="999" step="0.1" required></label><label>Gehzeit (Minuten)<input name="minutes" type="number" min="1" max="9999" required></label>
+<label>Pausenpunkte<input name="pause" maxlength="180" placeholder="Optional"></label><label>Übernachtung<input name="stay" maxlength="180" placeholder="Optional"></label>
+<label>Position im Plan<input name="position" type="number" min="1" required></label><label>Status<select name="status"><option>Geplant</option><option>Unterwegs</option><option>Abgeschlossen</option></select></label>
+<label class="wide">Notizen<textarea name="notes" rows="2" maxlength="400"></textarea></label>
+</div><div class="actions"><button type="button" id="delete-stage" class="danger">Etappe löschen</button><button class="primary">Speichern</button></div></form>
+</dialog>
+</body></html>

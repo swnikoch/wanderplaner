@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #152f28;
+  background: #f4f7f3;
+}
+
+body { margin: 0; }
+
+main {
+  width: min(72rem, calc(100% - 2rem));
+  margin: clamp(2rem, 8vw, 6rem) auto;
+}
+
+h1 {
+  margin: 0 0 2.5rem;
+  font-family: Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  letter-spacing: -.05em;
+}
+
+h2 { font-size: 1.25rem; }
+
+.tours {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 24rem));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tour {
+  display: block;
+  background: #fff;
+  border: 1px solid #dde6de;
+  border-radius: 1rem;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tour:hover h3 { text-decoration: underline; }
+
+.tour:focus-visible {
+  outline: 3px solid #477d9a;
+  outline-offset: 3px;
+}
+
+.tour img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.tour-description { padding: 1rem 1.25rem 1.25rem; }
+
+.tour h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: #164b3c;
+}
+
+.tour p {
+  margin: .5rem 0 0;
+  color: #526660;
+  line-height: 1.5;
+}
